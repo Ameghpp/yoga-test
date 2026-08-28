@@ -26,9 +26,13 @@ pipeline {
         stage('Deploy') {
             steps {
                 echo 'Deploying Yoga App...'
-                bat 'mkdir deploy 2>nul'
-                bat 'copy index.html deploy\\'
-                bat 'copy script.js deploy\\'
+                bat '''
+            if not exist deploy mkdir deploy
+            copy /Y index.html deploy\\
+            copy /Y style.css deploy\\
+            copy /Y script.js deploy\\
+        '''
+
             }
         }
     }
